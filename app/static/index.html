@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explainable career pathways, skills gaps and learning actions using SkillsFuture data.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="SkillRoute SG">
+  <meta property="og:description" content="A Singapore career navigator for skills, roles, learning plans, applications and interview practice.">
+  <title>SkillRoute SG</title>
+  <script>
+    (() => {
+      let saved = "system";
+      try { saved = localStorage.getItem("skillroute-theme") || "system"; } catch {}
+      const prefersDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
+      const dark = saved === "dark" || (saved === "system" && prefersDark);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.documentElement.dataset.themePreference = saved;
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/css/tokens.css?v=20260624-ux3">
+  <link rel="stylesheet" href="/static/css/base.css?v=20260624-ux3">
+  <link rel="stylesheet" href="/static/css/components.css?v=20260624-ux3">
+  <link rel="stylesheet" href="/static/css/app.css?v=20260624-ux3">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="SkillRoute SG dashboard">
+      <span class="brand-mark" aria-hidden="true">SR</span>
+      <span><strong>SkillRoute</strong><small>Singapore career navigator</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span id="data-status" class="status-pill">Loading data…</span>
+      <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="font-toggle" class="icon-button" type="button" aria-label="Increase text size">A+</button>
+      <button id="contrast-toggle" class="icon-button" type="button" aria-label="Toggle high contrast">◐</button>
+      <button id="auth-open" class="button secondary auth-open" type="button">Sign in</button>
+      <div id="auth-account" class="auth-account" hidden>
+        <span id="auth-avatar" class="auth-avatar" aria-hidden="true"></span>
+        <span class="auth-copy"><strong id="auth-name"></strong><small id="auth-email"></small></span>
+        <button id="auth-logout" class="button ghost" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="nav-section">
+        <span class="nav-heading">Overview</span>
+        <a href="#dashboard" data-view="dashboard"><span aria-hidden="true">⌂</span> Today</a>
+      </div>
+      <div class="nav-section">
+        <span class="nav-heading">Build</span>
+        <a href="#profile" data-view="profile"><span aria-hidden="true">◎</span> My skills</a>
+        <a href="#explorer" data-view="explorer"><span aria-hidden="true">⌕</span> Career explorer</a>
+        <a href="#plan" data-view="plan"><span aria-hidden="true">↗</span> Gap & learning plan</a>
+      </div>
+      <div class="nav-section">
+        <span class="nav-heading">Apply</span>
+        <a href="#cv" data-view="cv"><span aria-hidden="true">▤</span> CV builder</a>
+        <a href="#tracker" data-view="tracker"><span aria-hidden="true">✓</span> Applications</a>
+        <a href="#interview" data-view="interview"><span aria-hidden="true">◌</span> Interview practice</a>
+      </div>
+      <div class="nav-section">
+        <span class="nav-heading">Trust</span>
+        <a href="#safety" data-view="safety"><span aria-hidden="true">◇</span> Safety & privacy</a>
+      </div>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <section id="view-dashboard" class="view" data-view-panel="dashboard" aria-labelledby="dashboard-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">Personal dashboard</p><h1 id="dashboard-title">One useful next step</h1></div>
+          <button id="dashboard-refresh" class="button secondary" type="button">Refresh</button>
+        </div>
+        <div id="dashboard-next" class="hero-action skeleton"></div>
+        <div id="dashboard-actions" class="action-grid" aria-label="Quick actions"></div>
+        <div id="dashboard-stats" class="stat-grid" aria-label="Progress summary"></div>
+        <div class="two-column dashboard-lists">
+          <article class="panel"><h2>Upcoming deadlines</h2><div id="dashboard-deadlines" class="stack"></div></article>
+          <article class="panel"><h2>Active pathways</h2><div id="dashboard-plans" class="stack"></div></article>
+        </div>
+      </section>
+
+      <section id="view-profile" class="view" data-view-panel="profile" aria-labelledby="profile-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">What am I good at?</p><h1 id="profile-title">Build an evidence-based skills profile</h1></div></div>
+        <div class="two-column profile-grid">
+          <article class="panel">
+            <h2>Describe an experience</h2>
+            <p class="muted">The AI-assisted matcher ranks your text against the local SkillsFuture skills catalogue. Confirm suggestions before saving.</p>
+            <label for="experience-text">What did you do?</label>
+            <textarea id="experience-text" rows="9" placeholder="Example: I organised a school event, coordinated volunteers, managed a small budget and designed the publicity posts."></textarea>
+            <div class="button-row">
+              <button id="extract-skills" class="button primary" type="button">Suggest skills</button>
+              <button id="clear-experience" class="button ghost" type="button">Clear</button>
+            </div>
+            <div id="skill-suggestions" class="stack" aria-live="polite"></div>
+            <hr>
+            <label for="skill-search">Or search all SkillsFuture skills</label>
+            <div class="inline-form"><input id="skill-search" type="search" placeholder="Search 2,300+ skills"><button id="skill-search-button" class="button secondary" type="button">Search</button></div>
+            <div id="skill-search-results" class="chip-list"></div>
+          </article>
+          <article class="panel sticky-panel">
+            <div class="section-heading"><div><h2>Confirmed skills</h2><p id="selected-skill-count" class="muted">0 selected</p></div><button id="save-skills" class="button primary" type="button">Save profile</button></div>
+            <div id="selected-skills" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-explorer" class="view" data-view-panel="explorer" aria-labelledby="explorer-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Which jobs fit me?</p><h1 id="explorer-title">Find and choose jobs faster</h1></div></div>
+        <article class="job-finder" aria-labelledby="job-finder-title">
+          <div class="finder-toolbar">
+            <div><p class="eyebrow">Job finder</p><h2 id="job-finder-title">Search by role, sector or track</h2></div>
+            <div class="button-row">
+              <button id="match-roles" class="button primary" type="button">Match my skills</button>
+              <button id="browse-roles" class="button secondary" type="button">Search jobs</button>
+              <button id="clear-role-filters" class="button ghost" type="button">Clear filters</button>
+              <button id="show-all-roles" class="button secondary" type="button">Show all jobs in database</button>
+            </div>
+          </div>
+          <div class="filter-grid finder-filters">
+            <label>Role or keyword<input id="role-query" type="search" placeholder="e.g. data, design, customer"></label>
+            <label>Sector<select id="role-sector"><option value="">All sectors</option></select></label>
+            <label>Track<select id="role-track"><option value="">All tracks</option></select></label>
+          </div>
+          <div id="sector-shortcuts" class="chip-list sector-shortcuts"></div>
+          <p id="match-logic" class="callout info" hidden></p>
+        </article>
+        <div class="job-results-layout">
+          <section class="role-results-panel" aria-labelledby="role-results-title">
+            <div class="section-heading explorer-results-heading"><div><h2 id="role-results-title">Jobs</h2><p id="role-results-count" class="muted">Loading roles...</p></div></div>
+            <div id="role-results" class="role-list"></div>
+            <button id="show-more-roles" class="button secondary show-more-roles" type="button" hidden>Show more jobs</button>
+          </section>
+          <article id="role-detail" class="panel role-detail finder-detail" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section id="view-plan" class="view" data-view-panel="plan" aria-labelledby="plan-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">What am I missing?</p><h1 id="plan-title">Skills gaps, courses and actions</h1></div></div>
+        <div id="target-role-banner" class="target-banner"></div>
+        <div class="two-column">
+          <article class="panel"><h2>Prioritised gap map</h2><div id="gap-summary"></div><div id="gap-list" class="stack"></div></article>
+          <article class="panel"><h2>Course options</h2><p class="muted">Local catalogue results appear when synced. Otherwise, the app links to the official directory without inventing courses.</p><div id="course-list" class="stack"></div></article>
+        </div>
+        <article class="panel">
+          <div class="section-heading"><div><h2>Generate a milestone pathway</h2><p class="muted">Every milestone combines learning, practice, portfolio evidence and reassessment.</p></div></div>
+          <div class="filter-grid compact">
+            <label>Weeks<input id="plan-weeks" type="number" min="2" max="24" value="8"></label>
+            <label>Hours per week<input id="plan-hours" type="number" min="1" max="30" value="4"></label>
+            <label>Delivery preference<select id="plan-mode"><option>Any</option><option>Online</option><option>Classroom</option><option>Blended</option></select></label>
+          </div>
+          <div class="button-row"><button id="generate-plan" class="button primary" type="button">Generate plan</button><button id="save-plan" class="button secondary" type="button" disabled>Save plan</button></div>
+          <div id="generated-plan" class="timeline"></div>
+        </article>
+      </section>
+
+      <section id="view-cv" class="view" data-view-panel="cv" aria-labelledby="cv-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Show evidence clearly</p><h1 id="cv-title">CV and cover-letter builder</h1></div></div>
+        <div class="two-column cv-grid">
+          <article class="panel">
+            <div class="form-grid">
+              <label>Full name<input id="cv-name" autocomplete="name"></label>
+              <label>Email<input id="cv-email" type="email" autocomplete="email"></label>
+              <label>Phone<input id="cv-phone" autocomplete="tel"></label>
+              <label>Location<input id="cv-location" value="Singapore"></label>
+            </div>
+            <label>Profile notes<textarea id="cv-summary" rows="3" placeholder="Only include claims you can support."></textarea></label>
+            <div class="section-heading"><h2>Experiences</h2><button id="add-experience" class="button ghost" type="button">Add experience</button></div>
+            <div id="cv-experiences" class="stack"></div>
+            <div class="button-row">
+              <button id="generate-cv" class="button primary" type="button">Generate editable CV</button>
+            </div>
+          </article>
+          <article class="panel sticky-panel">
+            <div class="section-heading"><h2>Preview</h2><button id="download-cv" class="button secondary" type="button" disabled>Download Markdown</button></div>
+            <div id="cv-warnings" class="stack"></div>
+            <div id="cv-preview" class="document-preview"><p class="empty-state">Your preview will appear here.</p></div>
+            <div class="portfolio-export">
+              <div class="section-heading">
+                <div><h3>Portfolio code</h3><p class="muted">Copy the exact HTML and scoped CSS into your own portfolio.</p></div>
+                <div class="button-row">
+                  <button id="copy-cv-html" class="button secondary" type="button" disabled>Copy HTML</button>
+                  <button id="download-cv-html" class="button ghost" type="button" disabled>Download HTML</button>
+                </div>
+              </div>
+              <textarea id="cv-portfolio-code" readonly rows="8" spellcheck="false" placeholder="Generate a CV to get copy-paste portfolio HTML with styles."></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-tracker" class="view" data-view-panel="tracker" aria-labelledby="tracker-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Keep moving</p><h1 id="tracker-title">Application tracker</h1></div></div>
+        <article class="panel">
+          <form id="application-form" class="filter-grid application-form">
+            <label>Company<input name="company" required></label>
+            <label>Role<input name="role_title" required></label>
+            <label>Status<select name="status"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select></label>
+            <label>Deadline<input name="deadline" type="date"></label>
+            <label class="span-2">Next step<input name="next_step" placeholder="e.g. tailor portfolio and apply"></label>
+            <label class="checkbox-label"><input name="verified_listing" type="checkbox"> Employer/listing checked</label>
+            <button class="button primary" type="submit">Add application</button>
+          </form>
+        </article>
+        <div id="application-list" class="tracker-board"></div>
+      </section>
+
+      <section id="view-interview" class="view" data-view-panel="interview" aria-labelledby="interview-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Practise with role data</p><h1 id="interview-title">Interview practice</h1></div></div>
+        <article class="panel interview-panel">
+          <div class="section-heading">
+            <div><h2 id="interview-role">Choose a target role first</h2><p class="muted">The interviewer follows the conversation, challenges weak answers and asks one focused question at a time.</p></div>
+            <button id="start-interview-chat" class="button secondary" type="button">Start practice</button>
+          </div>
+          <label for="interview-situation">Situation to practise with<textarea id="interview-situation" rows="3" placeholder="Example: I coordinated a class event with a limited budget and had to resolve a volunteer scheduling issue."></textarea></label>
+          <div id="interview-chat" class="interview-chat" aria-live="polite"></div>
+          <form id="interview-chat-form" class="chat-composer">
+            <label for="interview-answer" class="sr-only">Your answer</label>
+            <textarea id="interview-answer" rows="3" placeholder="Answer the coach here. Use real experience and keep it truthful."></textarea>
+            <button id="send-interview-answer" class="button primary" type="submit">Send</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="view-safety" class="view" data-view-panel="safety" aria-labelledby="safety-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Trust by design</p><h1 id="safety-title">Job-scam checks and privacy controls</h1></div></div>
+        <div class="two-column">
+          <article class="panel">
+            <h2>Check a recruiter message</h2>
+            <p class="muted">The checker scans for scam patterns, explains the issue and quotes the exact suspicious text. A low score does not prove a message is genuine.</p>
+            <textarea id="scam-text" rows="10" placeholder="Paste the message here. Remove personal information first."></textarea>
+            <button id="check-scam" class="button primary" type="button">Check message</button>
+            <div id="scam-result" class="stack" aria-live="polite"></div>
+          </article>
+          <article class="panel">
+            <h2>Your data</h2>
+            <p>Profile, skills, plans and application records stay in this local SQLite app. Nothing is submitted automatically.</p>
+            <div class="stack">
+              <button id="export-data" class="button secondary" type="button">Export my data</button>
+              <button id="delete-data" class="button danger" type="button">Delete my saved data</button>
+            </div>
+            <hr>
+            <h3>Recommendation controls</h3>
+            <ul class="plain-list"><li>Review every suggested skill.</li><li>See matched and missing skills for each role.</li><li>Course text matches are labelled as inferred.</li><li>No application is sent without your review.</li></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="auth-modal" class="modal-backdrop" hidden>
+    <section class="modal-panel auth-modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Account</p><h2 id="auth-modal-title">Sign in to save progress</h2></div>
+        <button id="auth-modal-close" class="icon-button" type="button" aria-label="Close sign in">×</button>
+      </div>
+      <p class="muted">Use a name and email for this SkillRoute account. It keeps saved skills, roles, plans and applications separate on this app.</p>
+      <form id="email-login-form" class="auth-form">
+        <label>Name<input name="name" autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="auth-email-input" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <p id="auth-error" class="callout danger" hidden></p>
+        <button class="button primary" type="submit">Continue</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/main.js?v=20260624-ux3"></script>
+</body>
+</html>

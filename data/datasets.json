@@ -1,0 +1,40 @@
+{
+  "skills_framework": {
+    "file": "jobsandskills-skillsfuture-skills-framework-dataset.xlsx",
+    "sheets_used": [
+      "Job Role_Description",
+      "Job Role_CWF_KT",
+      "Job Role_TCS_CCS",
+      "TSC_CCS_Key",
+      "TSC_CCS_Key_Retired",
+      "TSC_CCS_K&A"
+    ]
+  },
+  "skill_mapping": {
+    "file": "jobsandskills-skillsfuture-tsc-to-unique-skills-mapping.xlsx",
+    "sheets_used": ["data"]
+  },
+  "unique_skills": {
+    "file": "jobsandskills-skillsfuture-unique-skills-list.xlsx",
+    "sheets_used": ["Unique Skills List"]
+  },
+  "course_directory": {
+    "dataset_id": "d_b5802b76f409764c16dde4bf2feb19cd",
+    "bundled": false,
+    "import_command": "python scripts/sync_courses.py"
+  },
+  "course_runs": {
+    "dataset_id": "d_60e4423c61d7bbe3c4cf07552197987b",
+    "bundled": false,
+    "import_command": "python scripts/sync_courses.py"
+  },
+  "database_counts": {
+    "roles": 2030,
+    "role_tasks": 40373,
+    "role_skill_requirements": 44527,
+    "normalised_skills": 2332,
+    "skill_codes": 12470,
+    "retired_skill_codes": 270,
+    "knowledge_ability_items": 150264
+  }
+}

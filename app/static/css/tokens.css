@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light;
+  --body-start: #fbfdff;
+  --body-end: #f8faf8;
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-2: #edf3f7;
+  --surface-3: #f6f8fb;
+  --text: #14202b;
+  --muted: #5d6c7a;
+  --line: #d9e2ea;
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-soft: #d9f3ee;
+  --accent: #d97706;
+  --accent-soft: #fff1d6;
+  --sky: #2563eb;
+  --sky-soft: #dceafe;
+  --coral: #dc5f45;
+  --coral-soft: #ffe6df;
+  --plum: #8b5cf6;
+  --plum-soft: #eee7ff;
+  --lime: #4d7c0f;
+  --lime-soft: #e9f7d8;
+  --danger: #a83333;
+  --warning: #855b00;
+  --success: #17643e;
+  --info: #245b8c;
+  --shadow: 0 14px 34px rgba(18, 32, 43, .09);
+  --shadow-sm: 0 8px 18px rgba(18, 32, 43, .06);
+  --radius: 8px;
+  --radius-sm: 8px;
+  --content: 1240px;
+  --font-scale: 1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --body-start: #111827;
+  --body-end: #172017;
+  --bg: #111827;
+  --surface: #18212c;
+  --surface-strong: #202b38;
+  --surface-2: #243244;
+  --surface-3: #141c26;
+  --text: #eef4f8;
+  --muted: #a8b7c7;
+  --line: #334355;
+  --brand: #30b8a7;
+  --brand-strong: #74e2d2;
+  --brand-soft: #123c38;
+  --accent: #f3a63f;
+  --accent-soft: #432c0d;
+  --sky: #78a7ff;
+  --sky-soft: #152d55;
+  --coral: #ff8a72;
+  --coral-soft: #4a2019;
+  --plum: #bba0ff;
+  --plum-soft: #2d2350;
+  --lime: #9fd25a;
+  --lime-soft: #243815;
+  --danger: #ff8b8b;
+  --warning: #f5c15c;
+  --success: #75d49b;
+  --info: #8ac5ff;
+  --shadow: 0 18px 42px rgba(0, 0, 0, .34);
+  --shadow-sm: 0 10px 24px rgba(0, 0, 0, .24);
+}
+
+body.high-contrast {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-2: #f2f2f2;
+  --surface-3: #ffffff;
+  --text: #000000;
+  --muted: #222222;
+  --line: #000000;
+  --brand: #004d40;
+  --brand-strong: #00352d;
+  --brand-soft: #d8fff6;
+  --accent: #7a3000;
+  --accent-soft: #fff7d6;
+  --sky: #003c73;
+  --sky-soft: #e5f1ff;
+  --coral: #790000;
+  --coral-soft: #ffe5e5;
+  --plum: #3a207c;
+  --plum-soft: #f0eaff;
+  --lime: #1f4f00;
+  --lime-soft: #eaffdf;
+  --danger: #790000;
+  --warning: #5e4000;
+  --success: #005d2a;
+  --info: #003c73;
+  --shadow: none;
+}
+
+body.large-text { --font-scale: 1.12; }
